@@ -1,534 +1,170 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:00ADD8&height=220&section=header&text=KARTAVYA%20SONAR&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Backend%20%7C%20Platform%20%7C%20Cloud-Native%20%7C%20AI%20Security&descAlignY=58&descSize=18&animation=fadeIn" width="100%"/>
-</p>
+<img src="assets/header.svg" width="100%" alt="Kartavya Sonar | Backend and platform engineer">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=2800&pause=900&color=00ADD8&center=true&vCenter=true&width=850&lines=Backend+%26+Platform+Engineer;Go+%7C+Python+%7C+Kubernetes+%7C+Distributed+Systems;Kubernetes+Open+Source+Contributor;Building+InvokeCordon+%E2%80%94+Security+for+AI+Agents;Designing+systems+that+scale%2C+fail+gracefully%2C+and+stay+observable" alt="Typing animation"/>
-</p>
+[Portfolio](https://kartavyasonar.github.io/) · [LinkedIn](https://linkedin.com/in/kartavya-sonar23) · [Email](mailto:sonarkartavya@gmail.com) · [Repositories](https://github.com/Kartavyasonar?tab=repositories) · [Contribution history](https://github.com/Kartavyasonar?tab=overview)
 
-<p align="center">
-  <a href="https://github.com/Kartavyasonar">
-    <img src="https://img.shields.io/badge/GitHub-Kartavyasonar-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="https://linkedin.com/in/kartavya-sonar23">
-    <img src="https://img.shields.io/badge/LinkedIn-Kartavya%20Sonar-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://kartavyasonar.github.io/">
-    <img src="https://img.shields.io/badge/Portfolio-Website-00ADD8?style=for-the-badge&logo=googlechrome&logoColor=white" />
-  </a>
-  <a href="mailto:sonarkartavya@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
+I build Go and Python infrastructure for AI agents. My current work focuses on two questions. **What changes when an agent gets new permissions? What happens if a tool succeeds but its response never arrives?**
 
-<p align="center">
-  <a href="https://github.com/Kartavyasonar?tab=followers">
-    <img src="https://img.shields.io/github/followers/Kartavyasonar?style=for-the-badge&logo=github&label=FOLLOWERS" />
-  </a>
-  <a href="https://github.com/Kartavyasonar?tab=repositories">
-    <img src="https://img.shields.io/github/stars/Kartavyasonar?style=for-the-badge&logo=github&label=STARS" />
-  </a>
-  <a href="https://github.com/Kartavyasonar">
-    <img src="https://komarev.com/ghpvc/?username=Kartavyasonar&style=for-the-badge&color=00ADD8&label=PROFILE+VIEWS" />
-  </a>
-</p>
+I teach software engineering and agentic AI at Sai University and hold an MSc in Advanced Computer Science from the University of Leeds.
 
----
+**Merged upstream** · [Kubernetes #138993](https://github.com/kubernetes/kubernetes/pull/138993) · [gRPC-Go #9419](https://github.com/grpc/grpc-go/pull/9419)
 
-# 👨‍💻 About Me
+## [LangCordon](https://github.com/Kartavyasonar/langcordon) · Agent release checks
 
-I build infrastructure that scales, fails gracefully, and can be observed.
+If a workflow pauses for approval and a new release expands its permissions, should that approval still count? I built a Python release checker and an independent Go runtime to detect permission changes, invalidate stale approvals and plan how suspended LangGraph workflows can resume.
 
-My engineering focus is on:
+<img src="assets/langcordon.svg" width="100%" alt="Agent update (Policy changes) → Python CLI (Check approvals) → Go runtime (Enforce policy)">
 
-- High-throughput backend systems
-- Concurrent Go services
-- Distributed systems
-- Kubernetes and cloud-native infrastructure
-- API infrastructure
-- AI agent security
-- Observability and reliability engineering
+- **34 release scenarios** · The checker blocked all 26 unsafe changes and accepted all 8 safe changes.
+- **4,096 bounded policy comparisons** · I tested how the checker handled changes in permissions.
+- **2,080 synthetic trials across the runtime comparison** · LangCordon recorded zero forbidden commits and zero duplicate commits. Durable middleware matched that safety result and ran faster, with a median of 13.39 ms versus 37.98 ms for LangCordon.
 
-I care about **correctness, clean system boundaries, measurable performance, and systems that survive real load.**
+## EffectContinuum · Research in progress
 
-### 🔭 Currently Building
+A tool writes a record and then the network drops. Retrying could create a duplicate. I’m building a local prototype that injects failures at repeatable points and independently checks what changed in the external system. I’m also studying what happens when the tool version changes before recovery.
 
-**[InvokeCordon](https://github.com/Kartavyasonar/InvokeCordon)**
+<img src="assets/effect.svg" width="100%" alt="Tool action (External write) → Lost response (Outcome unclear) → Verification (Check effect)">
 
-An open-source security gateway for MCP servers, written in Go.
+## [InvokeCordon](https://github.com/Kartavyasonar/InvokeCordon) · MCP security gateway
 
-It scans MCP tools for security risks and acts as a runtime JSON-RPC policy gateway between AI agents and MCP servers.
+What happens when a tool description contains instructions that try to hijack an agent? InvokeCordon scans MCP tool inventories for suspicious descriptions and checks JSON-RPC calls against YAML policies before forwarding them.
 
-### 🌱 Open Source
+<img src="assets/invoke.svg" width="100%" alt="An agent calls InvokeCordon. Policies control which requests reach the MCP server. Tool scanning, secret redaction and audit logs support the gateway.">
 
-Active contributor to **[Kubernetes](https://github.com/kubernetes/kubernetes)** with work around rootless namespace testing, kube-proxy testing, Prow CI, and Kubernetes API behavior.
+- **Tool scanning** scores inventories from 0 to 100 and flags risks such as tool poisoning and excessive permissions.
+- **Runtime policies** allow, deny or monitor `tools/call` requests. Checks cover path traversal, shell injection and cloud metadata access.
+- **Audit logging** redacts nested secrets and records SHA-256 digests in place of raw payloads. Prometheus metrics are available at `/metrics`.
 
----
+**Local k6 benchmark** · 392 requests/s · 790 µs mean latency · 2.26 ms p95. I instrumented the gateway with OpenTelemetry and Prometheus.
 
-# 🛡️ InvokeCordon
+## Kubernetes and gRPC-Go
 
-<p align="center">
+**[Kubernetes #138993](https://github.com/kubernetes/kubernetes/pull/138993) · Merged**  
+I added `make test-userns` and `TestProxyRulesInUserNS` to exercise real Linux nftables rules without requiring root on the host. During review, I moved namespace creation from a Go helper to a Makefile target using `unshare`. The change passed 15 CI checks.
 
-<a href="https://github.com/Kartavyasonar/InvokeCordon">
-<img src="https://img.shields.io/badge/InvokeCordon-MCP%20Security%20Gateway-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-</a>
+<img src="assets/kubernetes.svg" width="100%" alt="make test-userns uses unshare to test kube-proxy with Linux nftables in isolated namespaces.">
 
-<img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
+**[gRPC-Go #9419](https://github.com/grpc/grpc-go/pull/9419) · Merged**  
+I made the round-robin balancer respect log verbosity when reporting resolver updates, errors and shutdown. The change passed 21 CI checks and received two reviewer approvals.
 
-<img src="https://img.shields.io/badge/AI%20Security-EF4444?style=for-the-badge&logo=shield&logoColor=white" />
+**[Kubernetes Test Infra #37058](https://github.com/kubernetes/test-infra/pull/37058) · Proposed**  
+I proposed an optional Prow job with build tags and a dedicated TestGrid configuration for namespace-isolated tests.
 
-<img src="https://img.shields.io/badge/Open%20Source-181717?style=for-the-badge&logo=github&logoColor=white" />
+[Kubernetes #139170](https://github.com/kubernetes/kubernetes/issues/139170) · Documented how `ConfigMap.BinaryData` propagates and checked the behaviour with API reviewers.
 
-</p>
+## [PulseAPI](https://github.com/Kartavyasonar/PulseAPI)
 
-> **What if an MCP tool description itself contains a malicious instruction?**
+I used Redis Lua scripts to make token bucket updates atomic across gateway instances. The gateway also supports sliding windows and shared circuit breaker state with round-robin upstream failover. Kafka keeps logging off the request path while PostgreSQL handles batched writes.
 
-InvokeCordon is a security scanner and runtime policy gateway designed to protect AI agents from:
+<img src="assets/pulse.svg" width="100%" alt="k6 drives Node.js. Redis maintains limits, Prometheus tracks latency and event loop health, and Kafka feeds PostgreSQL.">
 
-- Tool poisoning
-- Prompt injection
-- Over-privileged tools
-- Dangerous tool arguments
-- Secret leakage
-- Unsafe tool execution
+**Local load test** · 200 virtual users · 207 requests/s · 881 ms p99 latency · 0.0% errors · 500 Kafka records/s
 
-### Architecture
+## [GhostMind](https://github.com/Kartavyasonar/GhostMind)
 
-```text
-                    ┌───────────────────┐
-                    │     AI AGENT      │
-                    └─────────┬─────────┘
-                              │
-                         JSON-RPC
-                              │
-                              ▼
-                    ┌───────────────────┐
-                    │     InvokeCordon  │
-                    │   Security Proxy  │
-                    └─────────┬─────────┘
-                              │
-              ┌───────────────┼───────────────┐
-              │               │               │
-              ▼               ▼               ▼
-        ┌──────────┐    ┌────────────┐   ┌────────────┐
-        │  Scan    │    │  Policy    │   │  Secrets   │
-        │  Tools   │    │  Engine    │   │ Redaction  │
-        └──────────┘    └────────────┘   └────────────┘
-                              │
-                              ▼
-                    ┌───────────────────┐
-                    │    Audit Log      │
-                    │     SHA-256       │
-                    └─────────┬─────────┘
-                              │
-                              ▼
-                    ┌───────────────────┐
-                    │    MCP SERVER     │
-                    └───────────────────┘
-```
+When retrieval fails, GhostMind saves the episode and uses temporal difference learning to adjust future searches. The model weights stay fixed. I built the retrieval layer with FAISS, NetworkX and GraphRAG. An ε-greedy policy explores four retrieval strategies.
 
-### Core Capabilities
+<img src="assets/ghost.svg" width="100%" alt="FastAPI passes a query to retrieval. Failed responses feed episodic memory and TD learning to update the next search.">
 
-| Capability | What it does |
-|---|---|
-| 🔍 Tool Scanner | Grades MCP tool inventories from 0–100 |
-| 🛡️ Policy Engine | Allow / deny / monitor `tools/call` |
-| 🔐 Secret Redaction | Recursively removes sensitive values |
-| 🧾 Audit Logging | Concurrent-safe JSONL logging |
-| #️⃣ SHA-256 | Avoids storing raw request payloads |
-| 📊 Prometheus | Runtime metrics at `/metrics` |
-| 🚨 Security Checks | Path traversal, shell injection, cloud metadata |
-| ⚡ Go | Lightweight concurrent proxy |
+Across 57 preliminary sessions, response confidence rose from about **60% to 83%** and the hallucination rate fell from about **40% to 17%**.
 
-**Repository → [github.com/Kartavyasonar/InvokeCordon](https://github.com/Kartavyasonar/InvokeCordon)**
+## [Multi-agent code review](https://github.com/Kartavyasonar/AI-CODE-REVIEW)
 
----
+Python’s AST splits code into functions and Radon measures complexity. LangGraph coordinates four reviewers that check for bugs, security issues, performance problems and code quality. Server-sent events stream progress during the review.
 
-# ☸️ Kubernetes & Open Source
+<img src="assets/review.svg" width="100%" alt="LangGraph distributes Python functions across four reviewers and collects their findings.">
 
-### 🔹 [PR #138993 - Rootless Namespace Testing](https://github.com/kubernetes/kubernetes/pull/138993)
+**Stack** · Python · LangGraph · ChromaDB · AST · Radon · SSE
 
-Added `RunInUserNS()` to re-execute test binaries inside unprivileged Linux user and network namespaces, enabling rootless kube-proxy nftables testing.
+## [Serverless performance](https://github.com/Kartavyasonar/faas-benchmark)
 
-**Area:** `sig-network` · **Focus:** Linux namespaces · Rootless Kubernetes
+I used JMeter to compare Azure Functions with OpenFaaS running on K3s. I measured cold starts, throughput, concurrent execution and error rates to see how predictably each platform scaled.
 
-### 🔹 [PR #37058 - Prow CI Infrastructure](https://github.com/kubernetes/test-infra/pull/37058)
+<img src="assets/faas.svg" width="100%" alt="JMeter sends load to Azure Functions and OpenFaaS on K3s for comparison.">
 
-Added Prow presubmit CI jobs gated by custom build tags for namespace isolation tests.
+## [NetPulse](https://github.com/Kartavyasonar/NetPulse) · Distributed monitoring
 
-**Area:** `sig-testing` · **Focus:** CI/CD · Kubernetes Test Infrastructure
+I deployed probes in Mumbai and Frankfurt on Oracle Cloud. Comparing observations from both regions helps distinguish a local connectivity issue from a wider outage. Python asyncio handles concurrent ICMP probes and PostgreSQL stores the measurements.
 
-### 🔹 [Issue #139170 - ConfigMap BinaryData](https://github.com/kubernetes/kubernetes/issues/139170)
+<img src="assets/netpulse.svg" width="100%" alt="ICMP probes (Two regions) → FastAPI (Collect metrics) → Alerts (Compare regions)">
 
-Documented API behavior around `ConfigMap.BinaryData` propagation and validated the behavior with Kubernetes API reviewers.
+## [Digital discourse research](https://github.com/Kartavyasonar/MSc_Project_Digital_Discourse) · University of Leeds
 
-**Area:** Kubernetes API · **Focus:** ConfigMap behavior
+I analysed 1,098 Reddit posts from 17 communities on the university’s HPC infrastructure. BERTopic identified 10 themes in discussions of UK digital immigration services, with an NPMI coherence score of 0.55.
 
----
+<img src="assets/leeds.svg" width="100%" alt="Reddit corpus (1,098 posts) → BERTopic (10 themes) → Emotion models (Compare outputs)">
 
-# 🚀 Engineering Work
+I compared GoEmotions and DistilRoBERTa. In a separate SimHash experiment, the silhouette score rose by 0.03 while NPMI fell by 0.04. The clusters became more distinct, but their topics were harder to interpret.
+
+**First-author preprint** · *Mapping Public Emotion in Digital Governance* · Zenodo, April 2026
+
+## More projects
 
 <details>
-<summary><b>⚡ PulseAPI - Distributed API Gateway</b></summary>
+<summary><b>Nyaya AI</b></summary>
 
-### Stack
+A multilingual legal rights assistant that combines keyword and vector retrieval with WhatsApp access and document generation.
 
-`Node.js` `Redis` `Kafka` `PostgreSQL` `Prometheus` `Grafana` `k6`
+<img src="assets/nyaya-ai.svg" width="100%" alt="WhatsApp (User question) → Hybrid search (BM25 + FAISS) → Legal guidance (Document draft)">
 
-Production-grade API gateway designed for high-concurrency traffic.
-
-### Engineering
-
-- Redis Lua scripts for atomic token bucket rate limiting
-- Sliding-window rate limiting
-- Distributed circuit breaker state
-- Kafka-based asynchronous logging
-- PostgreSQL batch writes
-- Automatic Grafana provisioning
-- Prometheus latency metrics
-- Event-loop monitoring
-
-### Load Test
-
-```text
-Virtual Users       : 200
-Throughput          : 207 req/s
-p99 Latency         : 881 ms
-Error Rate          : 0.0%
-Kafka Batch         : 500 records/sec
-```
+[View Nyaya AI on GitHub](https://github.com/Kartavyasonar/nyaya-ai)
 
 </details>
 
----
-
 <details>
-<summary><b>🧠 GhostMind - Self-Improving Research Agent</b></summary>
+<summary><b>WanderPlan</b></summary>
 
-### Stack
+A travel planner with interactive maps, calendar export, voice narration and cost estimates for more than 40 countries.
 
-`Python` `FastAPI` `FAISS` `NetworkX` `GraphRAG`
+<img src="assets/WanderPlan.svg" width="100%" alt="Trip request (React PWA) → Itinerary (Llama 3.3 70B) → Trip plan (Maps + calendar)">
 
-LLM-powered research system that learns from retrieval failures using episodic memory and TD learning without retraining model weights.
-
-### Results
-
-```text
-Response confidence
-~60%  ─────────────────►  ~83%
-
-Hallucination rate
-~40%  ─────────────────►  ~17%
-
-Controlled sessions
-57
-```
+[View WanderPlan on GitHub](https://github.com/Kartavyasonar/WanderPlan)
 
 </details>
 
----
-
 <details>
-<summary><b>🤖 Multi-Agent Code Review Platform</b></summary>
+<summary><b>FinFlow</b></summary>
 
-`Python` `LangGraph` `ChromaDB` `AST` `Radon` `SSE`
+A personal finance tracker with budget progress indicators, JWT authentication and a four-table SQLite schema.
 
-Four specialized agents covering:
+<img src="assets/finflow.svg" width="100%" alt="React (Budget entries) → Express API (JWT auth) → SQLite (Budget records)">
 
-```text
-🐛 Bug
-🔐 Security
-⚡ Performance
-✨ Quality
-```
-
-Uses Python AST for function-level chunking, Radon for static complexity analysis, LangGraph for orchestration, and SSE for real-time progress streaming.
+[View FinFlow on GitHub](https://github.com/Kartavyasonar/finflow)
 
 </details>
 
----
-
 <details>
-<summary><b>☁️ FaaS Performance Benchmarking</b></summary>
+<summary><b>Ecommerce web app</b></summary>
 
-`Kubernetes` `K3s` `OpenFaaS` `JMeter` `Azure Functions`
+A Next.js storefront with a shopping cart, PayPal checkout, order history and an admin dashboard.
 
-Benchmarked managed serverless infrastructure against self-hosted OpenFaaS on K3s.
+<img src="assets/Ecommerce_Web_App.svg" width="100%" alt="Storefront (Next.js) → Cart (Node.js) → Checkout (PayPal)">
 
-Focus areas:
-
-- Cold-start latency
-- Throughput
-- Concurrent execution
-- Error rates
-- Scaling predictability
+[View Ecommerce web app on GitHub](https://github.com/Kartavyasonar/Ecommerce_Web_App)
 
 </details>
 
----
+<details>
+<summary><b>Emotion recognition chatbot</b></summary>
 
-# 🧰 Tech Stack
+A conversational prototype combining webcam-based facial analysis, speech recognition and TF-IDF topic extraction.
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=go,python,ts,cpp,bash,postgres,redis,mongodb,kafka,kubernetes,docker,linux,git,github,githubactions,nginx,grafana,prometheus,fastapi,nodejs&perline=7" />
-</p>
+<img src="assets/EmotionReccognitionAIchatbot.svg" width="100%" alt="User input (Webcam + voice) → Analysis (OpenCV + TF-IDF) → Chatbot (Response)">
 
-### Languages
+[View Emotion recognition chatbot on GitHub](https://github.com/Kartavyasonar/EmotionReccognitionAIchatbot)
 
-`Go` `Python` `TypeScript` `SQL` `Bash` `C++`
+</details>
 
-### Backend
+## Tools I use
 
-`FastAPI` `Node.js` `gRPC` `REST` `JSON-RPC` `WebSockets`
+- **Languages** · Go, Python, TypeScript, SQL, Bash, C++
+- **Services** · FastAPI, Node.js, gRPC, REST, JSON-RPC, WebSockets
+- **Infrastructure** · Kubernetes, Docker, Linux, Helm, GitHub Actions, nginx
+- **Data** · PostgreSQL, Redis, Kafka, MongoDB, SQLite
+- **Observability** · Prometheus, Grafana, OpenTelemetry, k6
+- **AI and retrieval** · LangGraph, FAISS, ChromaDB, Hugging Face, NetworkX, GraphRAG
 
-### Infrastructure
-
-`Kubernetes` `Docker` `Linux` `Helm` `GitHub Actions` `nginx`
-
-### Data & Messaging
-
-`PostgreSQL` `Redis` `Kafka` `MongoDB` `SQLite`
-
-### Observability
-
-`Prometheus` `Grafana` `OpenTelemetry` `k6`
-
-### AI & Retrieval
-
-`LangGraph` `FAISS` `ChromaDB` `HuggingFace` `NetworkX` `GraphRAG`
+I’ve solved **600+ LeetCode problems**, with a focus on graphs, trees and concurrency.
 
 ---
 
-# 📊 GitHub Snapshot
-
-<p align="center">
-
-<a href="https://github.com/Kartavyasonar?tab=repositories">
-<img src="https://img.shields.io/badge/Repositories-View%20All-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-<a href="https://github.com/Kartavyasonar?tab=stars">
-<img src="https://img.shields.io/badge/Starred%20Projects-View-00ADD8?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-<a href="https://github.com/Kartavyasonar?tab=followers">
-<img src="https://img.shields.io/badge/Followers-View-2EA44F?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-</p>
-
-<p align="center">
-
-<img src="https://img.shields.io/github/commit-activity/y/Kartavyasonar/Kartavyasonar?style=for-the-badge&label=COMMITS%20THIS%20YEAR" />
-
-<img src="https://img.shields.io/github/last-commit/Kartavyasonar/Kartavyasonar?style=for-the-badge&label=LAST%20PROFILE%20UPDATE" />
-
-</p>
-
----
-
-# 🔥 Contribution Streak
-
-<p align="center">
-
-<img src="https://streak-stats.demolab.com?user=Kartavyasonar&hide_border=true&background=00000000&stroke=FFFFFF&ring=00ADD8&fire=FF6B35&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=FFFFFF&sideLabels=FFFFFF&dates=FFFFFF" />
-
-</p>
-
----
-
-# 📈 GitHub Activity
-
-Your GitHub profile already provides the authoritative contribution graph.
-
-<p align="center">
-
-<a href="https://github.com/Kartavyasonar">
-<img src="https://img.shields.io/badge/View%20Full%20Contribution%20Graph-Open%20GitHub%20Profile-00ADD8?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-</p>
-
-<p align="center">
-
-<a href="https://github.com/Kartavyasonar?tab=overview&from=2026-01-01&to=2026-12-31">
-<img src="https://img.shields.io/badge/Contribution%20History-View%20on%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-</p>
-
----
-
-# 🏆 Open Source Impact
-
-<p align="center">
-
-<a href="https://github.com/Kartavyasonar/Kartavyasonar">
-<img src="https://img.shields.io/badge/Kubernetes-Contributor-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" />
-</a>
-
-<a href="https://github.com/Kartavyasonar/InvokeCordon">
-<img src="https://img.shields.io/badge/InvokeCordon-Building-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-</a>
-
-<a href="https://github.com/Kartavyasonar?tab=overview">
-<img src="https://img.shields.io/badge/Open%20Source-Active-2EA44F?style=for-the-badge&logo=opensourceinitiative&logoColor=white" />
-</a>
-
-</p>
-
----
-
-# 📌 Featured Projects
-
-<table>
-<tr>
-<td width="50%">
-
-### 🛡️ InvokeCordon
-
-**MCP Security Gateway**
-
-Go · JSON-RPC · YAML Policies · Prometheus
-
-Security layer for AI agents and MCP servers.
-
-**[View Repository →](https://github.com/Kartavyasonar/InvokeCordon)**
-
-</td>
-
-<td width="50%">
-
-### ⚡ PulseAPI
-
-**Distributed API Gateway**
-
-Node.js · Redis · Kafka · PostgreSQL
-
-High-concurrency API infrastructure with observability and resilience.
-
-**[View Repository →](https://github.com/Kartavyasonar)**
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### 🧠 GhostMind
-
-**Self-Improving Research Agent**
-
-Python · FAISS · NetworkX · GraphRAG
-
-Retrieval system using episodic memory and adaptive strategies.
-
-</td>
-
-<td width="50%">
-
-### 🤖 Multi-Agent Code Review
-
-**AI Code Analysis Platform**
-
-Python · LangGraph · ChromaDB · AST
-
-Specialized agents for bugs, security, quality and performance.
-
-</td>
-</tr>
-</table>
-
----
-
-# 💻 Problem Solving
-
-<p align="center">
-
-<img src="https://img.shields.io/badge/600%2B-LeetCode%20Problems-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" />
-
-<img src="https://img.shields.io/badge/Focus-Graphs%20%7C%20Trees%20%7C%20Concurrency-00ADD8?style=for-the-badge" />
-
-</p>
-
----
-
-# 🧩 Engineering Principles
-
-<p align="center">
-
-<img src="https://img.shields.io/badge/Correctness-Cleverness-00ADD8?style=for-the-badge" />
-
-<img src="https://img.shields.io/badge/Observability-Guesswork-00ADD8?style=for-the-badge" />
-
-<img src="https://img.shields.io/badge/Measured%20Performance-Assumptions-00ADD8?style=for-the-badge" />
-
-<img src="https://img.shields.io/badge/Secure%20Defaults-Hope-EF4444?style=for-the-badge" />
-
-</p>
-
-```text
-┌──────────────────────────────────────────────────────┐
-│                                                      │
-│   Correctness       >       Cleverness               │
-│                                                      │
-│   Observability     >       Guesswork                │
-│                                                      │
-│   Measured Speed    >       Assumptions              │
-│                                                      │
-│   Simple Boundaries >       Complexity               │
-│                                                      │
-│   Secure Defaults   >       Hope                    │
-│                                                      │
-└──────────────────────────────────────────────────────┘
-```
-
----
-
-# 🎯 Current Focus
-
-<p align="center">
-
-<img src="https://img.shields.io/badge/Go-Backend%20Infrastructure-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-
-<img src="https://img.shields.io/badge/Kubernetes-Open%20Source-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" />
-
-<img src="https://img.shields.io/badge/AI-Agent%20Security-EF4444?style=for-the-badge&logo=shield&logoColor=white" />
-
-<img src="https://img.shields.io/badge/Distributed-Systems-7C3AED?style=for-the-badge" />
-
-</p>
-
----
-
-# 📫 Connect
-
-<p align="center">
-
-<a href="https://github.com/Kartavyasonar">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-<a href="https://linkedin.com/in/kartavya-sonar23">
-<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-
-<a href="https://kartavyasonar.github.io/">
-<img src="https://img.shields.io/badge/Portfolio-00ADD8?style=for-the-badge&logo=googlechrome&logoColor=white" />
-</a>
-
-<a href="mailto:sonarkartavya@gmail.com">
-<img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
-
-</p>
-
----
-
-<p align="center">
-  <b>Build systems that scale. Secure systems that matter.</b>
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ADD8,50:161B22,100:0D1117&height=120&section=footer" width="100%"/>
-</p>
+[GitHub](https://github.com/Kartavyasonar) · [Portfolio](https://kartavyasonar.github.io/) · [LinkedIn](https://linkedin.com/in/kartavya-sonar23) · [sonarkartavya@gmail.com](mailto:sonarkartavya@gmail.com)
