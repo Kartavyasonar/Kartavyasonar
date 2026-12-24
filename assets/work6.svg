@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="150" viewBox="0 0 472 150">
+<title>GhostMind</title>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#afcbff" opacity=".15"/></pattern>
+<radialGradient id="bg" cx="78%" cy="42%" r="79%"><stop stop-color="#c1a0ff" stop-opacity=".14"/><stop offset="1" stop-color="#081121" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2=".75" y2="1"><stop stop-color="#244866"/><stop offset=".55" stop-color="#122446"/><stop offset="1" stop-color="#151d38"/></linearGradient>
+<style>
+text{font-family:Arial,sans-serif}.mono{font-family:monospace;letter-spacing:1.4px}
+@keyframes travel{to{stroke-dashoffset:-108}}
+@keyframes pulse{to{opacity:.25}}
+@keyframes float{to{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:no-preference){
+.flow{animation:travel 2.6s linear infinite}
+.beat{animation:pulse 1.6s ease-in-out infinite alternate}
+.lift{animation:float 2.7s ease-in-out infinite alternate}
+}
+</style></defs><rect width="472" height="150" rx="16" fill="#081121"/><rect width="472" height="150" rx="16" fill="url(#bg)"/><rect width="472" height="150" rx="16" fill="url(#grid)"/><rect x="1" y="1" width="470" height="148" rx="16" fill="none" stroke="#c1a0ff" stroke-opacity=".28" stroke-width="2"/><circle cx="25" cy="25" r="10.8" fill="#c1a0ff" opacity=".18" class="beat"/><circle cx="25" cy="25" r="4" fill="#c1a0ff"/><text x="41" y="31" text-anchor="start" font-size="16" font-weight="700" fill="#c1a0ff" class="mono">FAISS   /   GRAPHRAG</text><path transform="translate(442 26) scale(1)" d="M-7 7L7 -7H-5M7 -7V5" fill="none" stroke="#c1a0ff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2"/><text x="19" y="76" text-anchor="start" font-size="30" font-weight="600" fill="#f6faff" class="">GhostMind</text><text x="20" y="108" text-anchor="start" font-size="20" font-weight="400" fill="#b7c9e1" class="">Adaptive retrieval for AI agents</text><text x="20" y="135" text-anchor="start" font-size="18" font-weight="500" fill="#c1a0ff" class="">Confidence 60% → 83% · 57 sessions</text><g transform="translate(418 79)" opacity=".78"><g stroke="#c1a0ff" fill="none" stroke-linecap="round"><path d="M-19 0a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M-19 0L0 -19 19 0 0 19Z" opacity=".36" stroke-width="2"/><path d="M-19 0a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M-19 0L0 -19 19 0 0 19Z" pathLength="100" stroke-width="11" opacity="0.11" stroke-dasharray="7 101" class="flow" style="animation-delay:-0.52s"/><path d="M-19 0a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M-19 0L0 -19 19 0 0 19Z" pathLength="100" stroke-width="5" opacity="0.35" stroke-dasharray="7 101" class="flow" style="animation-delay:-0.52s"/><path d="M-19 0a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M-19 0L0 -19 19 0 0 19Z" pathLength="100" stroke-width="2.8" opacity="1" stroke-dasharray="7 101" class="flow" style="animation-delay:-0.52s"/></g></g></svg>
